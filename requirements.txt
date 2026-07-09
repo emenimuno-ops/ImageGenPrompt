@@ -1,0 +1,10 @@
+PySide6>=6.6
+torch            # install the CUDA wheel separately — see README §2
+torchvision      # must match torch's version/CUDA build — needed by qwen-vl-utils
+transformers>=4.49
+accelerate
+qwen-vl-utils
+huggingface_hub
+pillow
+tqdm
+llama-cpp-python # optional; CPU / low-VRAM backend — see README §2 for CUDA wheel

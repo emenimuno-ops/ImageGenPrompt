@@ -1,0 +1,60 @@
+{
+  "hf_models": [
+    {"name": "Qwen3-VL-2B-Instruct",        "repo": "Qwen/Qwen3-VL-2B-Instruct",        "family": "qwen3vl", "vram_gb": 4,  "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-2B-Instruct-FP8",     "repo": "Qwen/Qwen3-VL-2B-Instruct-FP8",     "family": "qwen3vl", "vram_gb": 3,  "fp8": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-2B-Thinking",         "repo": "Qwen/Qwen3-VL-2B-Thinking",         "family": "qwen3vl", "vram_gb": 4,  "thinking": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-2B-Thinking-FP8",     "repo": "Qwen/Qwen3-VL-2B-Thinking-FP8",     "family": "qwen3vl", "vram_gb": 3,  "thinking": true, "fp8": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-4B-Instruct",         "repo": "Qwen/Qwen3-VL-4B-Instruct",         "family": "qwen3vl", "vram_gb": 7,  "default": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-4B-Instruct-FP8",     "repo": "Qwen/Qwen3-VL-4B-Instruct-FP8",     "family": "qwen3vl", "vram_gb": 5,  "fp8": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-4B-Thinking",         "repo": "Qwen/Qwen3-VL-4B-Thinking",         "family": "qwen3vl", "vram_gb": 7,  "thinking": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-4B-Thinking-FP8",     "repo": "Qwen/Qwen3-VL-4B-Thinking-FP8",     "family": "qwen3vl", "vram_gb": 5,  "thinking": true, "fp8": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-8B-Instruct",         "repo": "Qwen/Qwen3-VL-8B-Instruct",         "family": "qwen3vl", "vram_gb": 12, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-8B-Instruct-FP8",     "repo": "Qwen/Qwen3-VL-8B-Instruct-FP8",     "family": "qwen3vl", "vram_gb": 8,  "fp8": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-8B-Thinking",         "repo": "Qwen/Qwen3-VL-8B-Thinking",         "family": "qwen3vl", "vram_gb": 12, "thinking": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-8B-Thinking-FP8",     "repo": "Qwen/Qwen3-VL-8B-Thinking-FP8",     "family": "qwen3vl", "vram_gb": 8,  "thinking": true, "fp8": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-32B-Instruct",        "repo": "Qwen/Qwen3-VL-32B-Instruct",        "family": "qwen3vl", "vram_gb": 40, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-32B-Instruct-FP8",    "repo": "Qwen/Qwen3-VL-32B-Instruct-FP8",    "family": "qwen3vl", "vram_gb": 22, "fp8": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-32B-Thinking",        "repo": "Qwen/Qwen3-VL-32B-Thinking",        "family": "qwen3vl", "vram_gb": 40, "thinking": true, "group": "Qwen3-VL (official)"},
+    {"name": "Qwen3-VL-32B-Thinking-FP8",    "repo": "Qwen/Qwen3-VL-32B-Thinking-FP8",    "family": "qwen3vl", "vram_gb": 22, "thinking": true, "fp8": true, "group": "Qwen3-VL (official)"},
+
+    {"name": "Qwen2.5-VL-3B-Instruct",       "repo": "Qwen/Qwen2.5-VL-3B-Instruct",       "family": "qwen25vl", "vram_gb": 5,  "group": "Qwen2.5-VL (official)"},
+    {"name": "Qwen2.5-VL-7B-Instruct",       "repo": "Qwen/Qwen2.5-VL-7B-Instruct",       "family": "qwen25vl", "vram_gb": 10, "group": "Qwen2.5-VL (official)"},
+
+    {"name": "Qwen3-VL-4B-Instruct-Abliterated",     "repo": "huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated", "family": "qwen3vl", "vram_gb": 6,  "group": "Community (uncensored)"},
+    {"name": "Qwen3-VL-8B-Instruct-Abliterated",     "repo": "huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated", "family": "qwen3vl", "vram_gb": 12, "group": "Community (uncensored)"},
+    {"name": "Qwen3-VL-4B-Instruct-abliterated-v1",  "repo": "prithivMLmods/Qwen3-VL-4B-Instruct-abliterated-v1", "family": "qwen3vl", "vram_gb": 6,  "gated": true, "group": "Community (uncensored)"},
+    {"name": "Qwen3-VL-8B-Instruct-abliterated-v1",  "repo": "prithivMLmods/Qwen3-VL-8B-Instruct-abliterated-v1", "family": "qwen3vl", "vram_gb": 12, "gated": true, "group": "Community (uncensored)"},
+    {"name": "Qwen3-VL-4B-Instruct-Unredacted-MAX",  "repo": "prithivMLmods/Qwen3-VL-4B-Instruct-Unredacted-MAX", "family": "qwen3vl", "vram_gb": 6,  "group": "Community (uncensored)"},
+    {"name": "Qwen3-VL-8B-Instruct-Unredacted-MAX",  "repo": "prithivMLmods/Qwen3-VL-8B-Instruct-Unredacted-MAX", "family": "qwen3vl", "vram_gb": 12, "group": "Community (uncensored)"},
+    {"name": "Qwen3-VL-32B-Heretic-v2",              "repo": "rpDungeon/Qwen3-VL-32B-Heretic-v2",                 "family": "qwen3vl", "vram_gb": 48, "gated": true, "group": "Community (uncensored)"}
+  ],
+  "gguf_models": [
+    {"name": "Qwen3-VL-4B-Instruct-GGUF", "repo": "Qwen/Qwen3-VL-4B-Instruct-GGUF", "family": "qwen3vl", "group": "Qwen3-VL GGUF (official)",
+     "quants": {"Q4_K_M": "Qwen3VL-4B-Instruct-Q4_K_M.gguf", "Q5_K_M": "Qwen3-VL-4B-Instruct-Q5_K_M.gguf", "Q6_K": "Qwen3-VL-4B-Instruct-Q6_K.gguf", "Q8_0": "Qwen3VL-4B-Instruct-Q8_0.gguf", "F16": "Qwen3VL-4B-Instruct-F16.gguf"},
+     "mmproj": "mmproj-Qwen3VL-4B-Instruct-F16.gguf", "default_quant": "Q4_K_M"},
+
+    {"name": "Qwen3-VL-8B-Instruct-GGUF", "repo": "Qwen/Qwen3-VL-8B-Instruct-GGUF", "family": "qwen3vl", "group": "Qwen3-VL GGUF (official)",
+     "quants": {"Q4_K_M": "Qwen3VL-8B-Instruct-Q4_K_M.gguf", "Q5_K_M": "Qwen3-VL-8B-Instruct-Q5_K_M.gguf", "Q6_K": "Qwen3-VL-8B-Instruct-Q6_K.gguf", "Q8_0": "Qwen3VL-8B-Instruct-Q8_0.gguf", "F16": "Qwen3VL-8B-Instruct-F16.gguf"},
+     "mmproj": "mmproj-Qwen3VL-8B-Instruct-F16.gguf", "default_quant": "Q4_K_M"},
+
+    {"name": "Qwen3-VL-4B-Thinking-GGUF", "repo": "Qwen/Qwen3-VL-4B-Thinking-GGUF", "family": "qwen3vl", "thinking": true, "group": "Qwen3-VL GGUF (official)",
+     "quants": {"Q4_K_M": "Qwen3VL-4B-Thinking-Q4_K_M.gguf", "Q5_K_M": "Qwen3-VL-4B-Thinking-Q5_K_M.gguf", "Q6_K": "Qwen3-VL-4B-Thinking-Q6_K.gguf", "Q8_0": "Qwen3VL-4B-Thinking-Q8_0.gguf", "F16": "Qwen3VL-4B-Thinking-F16.gguf"},
+     "mmproj": "mmproj-Qwen3VL-4B-Thinking-F16.gguf", "default_quant": "Q4_K_M"},
+
+    {"name": "Qwen3-VL-8B-Thinking-GGUF", "repo": "Qwen/Qwen3-VL-8B-Thinking-GGUF", "family": "qwen3vl", "thinking": true, "group": "Qwen3-VL GGUF (official)",
+     "quants": {"Q4_K_M": "Qwen3VL-8B-Thinking-Q4_K_M.gguf", "Q5_K_M": "Qwen3-VL-8B-Thinking-Q5_K_M.gguf", "Q6_K": "Qwen3-VL-8B-Thinking-Q6_K.gguf", "Q8_0": "Qwen3VL-8B-Thinking-Q8_0.gguf", "F16": "Qwen3VL-8B-Thinking-F16.gguf"},
+     "mmproj": "mmproj-Qwen3VL-8B-Thinking-F16.gguf", "default_quant": "Q4_K_M"},
+
+    {"name": "Qwen3-VL-4B-Instruct-c_abliterated-v2-GGUF", "repo": "mradermacher/Qwen3-VL-4B-Instruct-c_abliterated-v2-GGUF", "family": "qwen3vl", "group": "Community GGUF (uncensored)",
+     "quants": {"Q4_K_M": "Qwen3-VL-4B-Instruct-c_abliterated-v2.Q4_K_M.gguf", "Q5_K_M": "Qwen3-VL-4B-Instruct-c_abliterated-v2.Q5_K_M.gguf", "Q6_K": "Qwen3-VL-4B-Instruct-c_abliterated-v2.Q6_K.gguf", "Q8_0": "Qwen3-VL-4B-Instruct-c_abliterated-v2.Q8_0.gguf", "F16": "Qwen3-VL-4B-Instruct-c_abliterated-v2.f16.gguf"},
+     "mmproj": "Qwen3-VL-4B-Instruct-c_abliterated-v2.mmproj-f16.gguf", "default_quant": "Q4_K_M"},
+
+    {"name": "Qwen3-VL-8B-Instruct-c_abliterated-v3-GGUF", "repo": "mradermacher/Qwen3-VL-8B-Instruct-c_abliterated-v3-GGUF", "family": "qwen3vl", "group": "Community GGUF (uncensored)",
+     "quants": {"Q4_K_M": "Qwen3-VL-8B-Instruct-c_abliterated-v3.Q4_K_M.gguf", "Q5_K_M": "Qwen3-VL-8B-Instruct-c_abliterated-v3.Q5_K_M.gguf", "Q6_K": "Qwen3-VL-8B-Instruct-c_abliterated-v3.Q6_K.gguf", "Q8_0": "Qwen3-VL-8B-Instruct-c_abliterated-v3.Q8_0.gguf", "F16": "Qwen3-VL-8B-Instruct-c_abliterated-v3.f16.gguf"},
+     "mmproj": "Qwen3-VL-8B-Instruct-c_abliterated-v3.mmproj-f16.gguf", "default_quant": "Q4_K_M"},
+
+    {"name": "Qwen3-VL-32B-Heretic-v2-GGUF", "repo": "mradermacher/Qwen3-VL-32B-Heretic-v2-GGUF", "family": "qwen3vl", "group": "Community GGUF (uncensored)",
+     "quants": {"Q4_K_M": "Qwen3-VL-32B-Heretic-v2.Q4_K_M.gguf", "Q5_K_M": "Qwen3-VL-32B-Heretic-v2.Q5_K_M.gguf", "Q6_K": "Qwen3-VL-32B-Heretic-v2.Q6_K.gguf", "Q8_0": "Qwen3-VL-32B-Heretic-v2.Q8_0.gguf"},
+     "mmproj": "Qwen3-VL-32B-Heretic-v2.mmproj-f16.gguf", "default_quant": "Q4_K_M"}
+  ]
+}

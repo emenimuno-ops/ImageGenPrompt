@@ -1,0 +1,37 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- Downloaded model weights (huge, user-specific) ---
+/models/
+/dist/models/
+*.gguf
+*.safetensors
+*.bin
+*.ckpt
+
+# --- User overrides / local config ---
+custom_models.json
+
+# --- PyInstaller build output ---
+/build/
+/dist/
+*.spec
+
+# --- Build/test artifacts ---
+_build.log
+*.log
+_test_img.png
+_preview.png
+_iconcheck.png
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
