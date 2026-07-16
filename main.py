@@ -3,8 +3,35 @@
 import os
 import sys
 
-from PySide6.QtWidgets import QApplication
-from PySide6.QtGui import QFont, QIcon
+
+class _NullStream:
+    """A no-op text stream.
+
+    In a PyInstaller ``--windowed`` (no-console) build, ``sys.stdout`` and
+    ``sys.stderr`` are ``None``. Libraries that write to them — notably tqdm,
+    which powers Hugging Face download and model-loading progress bars — then
+    crash with ``AttributeError: 'NoneType' object has no attribute 'write'``.
+    Replacing the missing streams keeps every such library working.
+    """
+
+    def write(self, *args, **kwargs):
+        return 0
+
+    def flush(self, *args, **kwargs):
+        pass
+
+    def isatty(self):
+        return False
+
+
+# Must run before importing anything that may write to std streams.
+if sys.stdout is None:
+    sys.stdout = _NullStream()
+if sys.stderr is None:
+    sys.stderr = _NullStream()
+
+from PySide6.QtWidgets import QApplication  # noqa: E402
+from PySide6.QtGui import QFont, QIcon  # noqa: E402
 
 # Ensure the project root is importable both in dev and when frozen.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

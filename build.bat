@@ -24,7 +24,7 @@ if errorlevel 1 goto :fail
 
 echo.
 echo [2/3] Verifying the ML stack is importable in this Python...
-"%PY%" -c "import torch, torchvision, transformers, accelerate, huggingface_hub, safetensors, PIL, PySide6; print('  torch', torch.__version__, '| cuda build:', torch.version.cuda); import importlib.util as u; print('  llama_cpp:', 'yes' if u.find_spec('llama_cpp') else 'NO (GGUF backend will be missing)'); print('  qwen_vl_utils:', 'yes' if u.find_spec('qwen_vl_utils') else 'no')"
+"%PY%" -c "import torch, torchvision, transformers, accelerate, huggingface_hub, safetensors, PIL, PySide6; print('  torch', torch.__version__, '| cuda build:', torch.version.cuda); import importlib.util as u; print('  llama_cpp:', 'yes' if u.find_spec('llama_cpp') else 'NO (GGUF backend will be missing)'); print('  qwen_vl_utils:', 'yes' if u.find_spec('qwen_vl_utils') else 'no'); print('  hf_xet:', 'yes' if u.find_spec('hf_xet') else 'NO (downloads will be slower/legacy, install with: pip install hf_xet)')"
 if errorlevel 1 (
   echo   ^> Missing packages. Install them into %PY% first ^(see README^).
   goto :fail
@@ -48,6 +48,7 @@ echo [3/3] Running PyInstaller ^(this takes several minutes^)...
   --collect-all safetensors ^
   --collect-all accelerate ^
   --collect-all huggingface_hub ^
+  --collect-all hf_xet ^
   --collect-all qwen_vl_utils ^
   --collect-all llama_cpp ^
   --collect-all PySide6 ^
@@ -60,6 +61,7 @@ echo [3/3] Running PyInstaller ^(this takes several minutes^)...
   --copy-metadata safetensors ^
   --copy-metadata accelerate ^
   --copy-metadata huggingface-hub ^
+  --copy-metadata hf-xet ^
   --copy-metadata numpy ^
   --copy-metadata tqdm ^
   --copy-metadata regex ^
@@ -76,7 +78,7 @@ if errorlevel 1 goto :fail
 echo.
 if exist "dist\ImageGenPrompt.exe" (
   echo ==============================================================
-  echo  DONE  ->  dist\ImageGenPrompt.exe
+  echo  DONE  -^>  dist\ImageGenPrompt.exe
   echo.
   echo  Ship the single .exe to your client. On first run it will
   echo  create a "models" folder next to itself and download the

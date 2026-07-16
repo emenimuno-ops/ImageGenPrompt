@@ -18,6 +18,28 @@ def repo_local_dir(repo: str) -> str:
 
 
 # --------------------------------------------------------------------- progress
+class _NullFile:
+    """No-op stream so tqdm never writes to a (possibly ``None``) std stream.
+
+    In a PyInstaller ``--windowed`` build ``sys.stderr`` is ``None``; tqdm's
+    default output target is ``sys.stderr``, so it would crash with
+    ``'NoneType' object has no attribute 'write'``. We drive the GUI progress
+    bar from the tracker instead, so tqdm needs no real console output.
+    """
+
+    def write(self, *args, **kwargs):
+        return 0
+
+    def flush(self, *args, **kwargs):
+        pass
+
+    def isatty(self):
+        return False
+
+
+_NULL_FILE = _NullFile()
+
+
 class _ProgressTqdm:
     """A tqdm-compatible class factory bound to a single ProgressTracker."""
 
@@ -35,6 +57,11 @@ class _ProgressTqdm:
 
         class _Tqdm(_base):
             def __init__(self, *a, **k):
+                # Route tqdm's output to a null stream (its default is sys.stderr,
+                # which is None in a windowed frozen build). Our tracker handles
+                # the real progress display.
+                if k.get("file") is None:
+                    k["file"] = _NULL_FILE
                 try:
                     super().__init__(*a, **k)
                 except (TypeError, KeyError):
