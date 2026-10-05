@@ -4,7 +4,7 @@ torchvision      # must match torch's version/CUDA build — needed by qwen-vl-u
 transformers>=4.49
 accelerate
 qwen-vl-utils
-huggingface_hub
+huggingface_hub>=1.5,<2.0  # transformers 5.x rejects hub 2.x at import time
 pillow
 tqdm
 llama-cpp-python # optional; CPU / low-VRAM backend — see README §2 for CUDA wheel
