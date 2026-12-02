@@ -14,6 +14,12 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: read
+
+env:
+  TORCH_VARIANT: ${{ inputs.torch_variant || 'cu126' }}
+
 jobs:
   build:
     runs-on: windows-latest
@@ -27,24 +33,34 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
 
+      # bash is used for multi-command steps because it stops at the first
+      # failing command; cmd/pwsh only report the exit code of the LAST line.
       - name: Install requirements
-        shell: cmd
+        shell: bash
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt
 
       - name: Install PyTorch (matching torchvision)
-        shell: cmd
+        shell: bash
         run: |
-          set VARIANT=${{ github.event.inputs.torch_variant }}
-          if "%VARIANT%"=="" set VARIANT=cu126
-          pip install --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/%VARIANT%
+          python -m pip uninstall -y torch torchvision
+          python -m pip install torch torchvision --index-url "https://download.pytorch.org/whl/${TORCH_VARIANT}"
 
-      - name: Install llama-cpp-python (GGUF backend, CPU wheel)
-        shell: cmd
-        run: pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: Install llama-cpp-python (GGUF backend)
+        shell: bash
+        env:
+          CMAKE_ARGS: "-DGGML_NATIVE=OFF"
+        run: |
+          python -m pip install llama-cpp-python==0.3.33 --prefer-binary --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+
+      - name: Sanity-check imports
+        shell: bash
+        run: |
+          python -c "import torch, torchvision; print('torch', torch.__version__, '| torchvision', torchvision.__version__)"
+          python -c "import llama_cpp; print('llama_cpp', llama_cpp.__version__)"
+          python -c "import PySide6, transformers, qwen_vl_utils, huggingface_hub; print('imports ok')"
 
       - name: Build exe with build.bat
         shell: cmd
@@ -59,7 +75,8 @@ jobs:
       - name: Upload exe
         uses: actions/upload-artifact@v4
         with:
-          name: ImageGenPrompt-windows-${{ github.event.inputs.torch_variant || 'cu126' }}
+          name: ImageGenPrompt-windows-${{ env.TORCH_VARIANT }}
           path: dist/ImageGenPrompt.exe
           retention-days: 7
+          compression-level: 0
           if-no-files-found: error
