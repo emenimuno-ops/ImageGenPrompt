@@ -1,0 +1,65 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+    inputs:
+      torch_variant:
+        description: "PyTorch build to bundle"
+        type: choice
+        options:
+          - cu126
+          - cpu
+        default: cu126
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        shell: cmd
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install PyTorch (matching torchvision)
+        shell: cmd
+        run: |
+          set VARIANT=${{ github.event.inputs.torch_variant }}
+          if "%VARIANT%"=="" set VARIANT=cu126
+          pip install --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/%VARIANT%
+
+      - name: Install llama-cpp-python (GGUF backend, CPU wheel)
+        shell: cmd
+        run: pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+
+      - name: Build exe with build.bat
+        shell: cmd
+        run: call build.bat < NUL
+
+      - name: Check output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path dist/ImageGenPrompt.exe)) { throw "dist/ImageGenPrompt.exe was not produced" }
+          "{0:N2} GB" -f ((Get-Item dist/ImageGenPrompt.exe).Length / 1GB)
+
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: ImageGenPrompt-windows-${{ github.event.inputs.torch_variant || 'cu126' }}
+          path: dist/ImageGenPrompt.exe
+          retention-days: 7
+          if-no-files-found: error
